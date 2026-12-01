@@ -1,13 +1,104 @@
 <!DOCTYPE html>
 
 <html>
+<link rel="stylesheet"
+href="https://www.w3schools.com/w3css/4/w3.css">
+<div id="last-updated">Loading last update time...</div>
+<script>
+async function getLastUpdatedTime() {
+ const username ='FEPSFY6985224';
+ const repo ='FY6985224';
+ 
+ const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+ try {
+ const response = await fetch(url, {
+ method: 'get',
+ headers: {
+ 'Accept': 'application/vnd.github.v3+json',
+ }
+ });
+ if (!response.ok){
+ throw new Error('Error fetching data: ${response.status} - ${response.statusText}');
+ }
+ const commits = await response.json();
+ if (commits && commits.length > 0) {
+ const lastCommitDate = new Date (commits[0].commit.committer.date);
+ // Displaying the time on load
+            document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+        } else {
+            document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+        }
+    } catch (error) {
+        console.error('Error fetching the last updated time:', error);
+        document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+    }
+}
 
+// Function to verify the last update time by re-fetching it from the API
+async function verifyLastUpdatedTime() {
+    document.getElementById('last-updated').innerText = 'Verifying...';
+    await getLastUpdatedTime();
+    alert("Last modified time has been successfully verified from GitHub API.");
+}
+
+// Initial load to display the time on page load
+window.onload = getLastUpdatedTime;
+</script>
   <head>
-    <img src="download.png" alt="Banner" width="900" height="300">
+  <style>
+  table {
+  font-family:arial, sans-serif;
+  border-collapse: collapse;
+  width: 30%;
+  
+  }
+  
+  td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+  }
+  
+  tr:nth-child(even) {
+  background-color: #dddddd;
+  }
+  </style>
+  <style>
+  p.ex1 {
+  margin-left: 250px;
+  }
+  </style>
+    <img src="download.png" alt="Banner" width="1200" height="300">
     <h1><b>ENG0018 Computer Laboratory 2026/27</b><h1>
       <h2>Student URN: 6985224</h2>
       <hr>
-      <h2 style="font-family: Georgia, serif;"><b>Conference Paper: Drinking Water Shortages</b></h2>
+      <h2 style="font-family:calibri;"><b>Conference Paper: Evaluating the performance of advanced materials for fuel cell applications</b></h2>
       <hr>
+ 
   </head>
+  <body>
+  <div style ="display: flex;">
+  <table>
+  <tr>
+  <th>Table of contents</th>
+  </tr>
+  <tr>
+  <td><a href="#Abstract">Abstract</td>
+  </tr>
+  <tr>
+  <td><a href="#Introduction">Introduction</td>
+  </tr>
+  <tr>
+  <td><a href="#Analysis and discussion">Analysis and discussion</td>
+  </tr>
+  <tr>
+  <td><a href="#References">References</td>
+  </tr>
+  </table>
+   <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px; width:200px; height:40px;">
+Verify Last Modified Time
+</button>
+</div>
+  </body>
+  	  
 </html>
