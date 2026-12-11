@@ -60,9 +60,11 @@ window.onload = getLastUpdatedTime;
   function displayTotalWordCount() {
     // Calculate word count for each section and accumulate the total
     const IntroductionCount = displayWordCount("Introduction_InText");
-    const AnalysisCount = displayWordCount("Analysis_InText");
+    const AnalysisCount1 = displayWordCount("Analysis1_InText");
+	const AnalysisCount2 = displayWordCount("Analysis2_InText");
+	const AnalysisCount3 = displayWordCount("Analysis3_InText");
     // Calculate the sum of all selected sections
-    const totalWordCount = IntroductionCount + AnalysisCount;
+    const totalWordCount = IntroductionCount + AnalysisCount1 + AnalysisCount2 + AnalysisCount3;
     // Display the total word count
     document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
   }
@@ -114,7 +116,13 @@ window.onload = getLastUpdatedTime;
   <td><a href="#Introduction">Introduction</td>
   </tr>
   <tr>
-  <td><a href="#Analysis and discussion">Analysis and discussion</td>
+  <td><a href="#A1">Platinum/Carbon catalysts</td>
+  </tr>
+    <tr>
+  <td><a href="#A2">Platinum-based alloy catalysts</td>
+  </tr>
+  <tr>
+  <td><a href="#A3">Pt-based intermetallic compounds</td>
   </tr>
   <tr>
   <td><a href="#References">References</td>
@@ -126,9 +134,30 @@ Verify Last Modified Time
 </div>
 <p id="totalWordCount"></p>
 <hr>
-<h2>Abstract</h2>
-<p>
+<h2 id="Abstract">Abstract</h2>
+<p>Proton exchange membrane fuel cells (PEMFCs) offer a promising route to converting hydrogen into clean energy, but their wider use is limited by cost and the slow kinetics of the oxygen reduction reaction (ORR). Platinum (Pt)-based catalysts remain the standard for the ORR, yet Pt scarcity and nanoparticle instability remain barriers. This article reviews recent developments in Pt-based ORR catalysts. Carbon-supported Pt catalysts, using supports such as carbon black and graphene, improve dispersion, reduce agglomeration and lower Pt loading. Pt alloys with non-noble metals such as Ni and Co further reduce Pt content and raise mass and specific activity above commercial Pt/C, with Pt-Ni particularly promising. Ordered Pt-based intermetallic compounds address the stability limits of disordered alloys by reducing transition metal leaching and have shown strong performance in membrane electrode assembly (MEA) testing. However, high-temperature synthesis can cause particle agglomeration, so catalysts must be evaluated under realistic MEA conditions.</p>
+<h2 id="Introduction">Introduction</h2>
+<p id="Introduction_InText">With the effects of climate change and pollution being more present than ever as well as the ever-growing need for energy for various reasons. Sustainable, cheap and environmentally friendly hydrogen energy is the solution to meeting the energy needs of society while simultaneously protecting the planet. This is due to hydrogen’s massive abundance in water and hydrocarbons, additionally the products of this conversion being completely eco-friendly. However, the main thing hindering the mass use of hydrogen energy is the high costs of the devices used to convert the chemical energy in hydrogen into energy we can use. Proton exchange membrane fuel cells (PEMFCs) are seemingly a promising options due to them highly efficient, compact and light-weight and durable against harsh conditions <a href="#References">[1, 2]</a>. However, the kinetics of oxygen reduction reactions (ORR) is the main limitation of the development of PEMFCs, so developing an ORR catalyst with high activity as well as high stability is extremely important for the future of PEMFCs. The ORR catalysts mainly used are platinum based (Pt-based) or platinum alloy catalysts. This is due to them being high-activity and having high efficiency at low temperatures, low pressures and operational at a wide range of across the pH scale  <a href="#References">[3, 4]</a>. In this article we will go over the recent developments in the use of pt-based catalysts for ORR.
 </p>
+<h2 id="A1">Platinum/Carbon catalysts</h2>
+<p id="Analysis1_InText">When development of fuel cells first started, the catalyst used for ORR were platinum nanoparticles (NPs). However, the use of Pt NPs was not only costly due to the scarcity of Pt it also leads to agglomeration (which is defined as the act or process of collecting in a mass)  <a href="#References">[5]</a> which would significantly hinder the performance of catalyst. Then research discovered that using conductive carbon in support of the Pt NPs which not only reduced the amount of Pt used lowering cost it also prevents agglomeration simultaneously  <a href="#References">[6]</a>. This is due to carbon materials having high surface areas, a good level of porosity and high resistance to corrosion which cause increased dispersion of Pt NPs and accelerated electron transfers at the electrode. This however is only the case when the platinum is evenly distributed on the carbon support to have significant boost to the performance. Examples of carbon support materials consist of carbon black (CB), carbon nanotubes (CNTs), carbon nanofibers (CNFs), carbon nanohorns, and graphene. CB materials are the most widely used catalysts supports due to the fact its surface area is large, strong electrical conductivities, porous structure and being extremely low cost.
+</<p>
+<h2 id="A2">Platinum-based alloy catalysts</h2>
+<p id="Analysis2_InText">Despite Pt/C catalysts showing exceptional ORR activity, platinum is scarce and therefore expensive, which prevents widespread use. Alloying platinum with non-noble metal elements such as Co, Ni, Cu, Fe, Sr, Gd and Mg reduces the amount of platinum required while also boosting catalytic activity  <a href="#References">[4]</a>. These alloys weaken the adsorption of oxygen-containing species on the catalyst surface  <a href="#References">[3, 4]</a>, meaning the adhesion of atoms, ions or molecules from a gas, liquid or dissolved solid to the surface. Since strong binding of these species slows the ORR, weakening it improves the reaction rate. Among the alloys studied, Pt-Ni shows the most promise as a future catalyst, offering high performance and good stability. The surface Pt atoms are modified by Ni atoms through a shift in electron transfer from Ni to Pt, which changes how strongly oxygen binds. Studies show that the mass and specific activity of Pt-Ni far exceed those of the commercial Pt/C catalysts used in PEMFCs. Pt alloys are already used commercially: Pt₃Co is used in fuel cell vehicles such as the Toyota Mirai, and Pt₃Ni has been tested by General Motors. Their activity is therefore already sufficient to lower Pt loading, and stability is now the main challenge. Under operating conditions, alloy nanoparticles are prone to agglomeration, Ostwald ripening and dealloying, in which the transition metal dissolves from the particle. This reduces the active surface area and cell performance over time, and it motivates the development of more stable structures such as ordered intermetallic compounds.</p>
+<h2 id="A3">Pt-based intermetallic compounds</h2>
+<p id="Analysis3_InText">Ordered intermetallic compounds are a further development of Pt-based alloy catalysts, designed to address the stability problem of disordered alloys. Unlike a solid solution, they form an ordered structure, such as cubic (Pt3Co) or tetragonal (PtCo), which is attributed to strong 3d–5d orbital interaction between Co and Pt. This ordering results in less leaching of the transition metal and better stability under acidic fuel cell conditions. Ordered catalysts such as PtCo, PtNi and PtFe have been reported to show higher mass and specific activity for the ORR, with stability improved by orders of magnitude relative to disordered alloys, although this field only began to move into practical devices around 2013, when ordered Pt₃Co was first applied. Evidence from MEA testing supports this: an ordered CoPt cathode catalyst reached an initial mass activity of 0.6 A/mgPt  <a href="#References">[7]</a>, meeting the U.S. DOE target, and ordered PtCo showed reduced Co and Pt dissolution compared with its disordered counterpart. Synthesis remains the main limitation. Ordered structures usually require thermal annealing above 700 °C  <a href="#References">[8]</a>, which can cause nanoparticle agglomeration. Evaluating these materials therefore means checking not only activity, but also whether particle size and ordering survive in a real MEA after accelerated stress testing.</p>
+<h2 id="References">References</h2>
+<p>[1] <a href="https://doi.org/10.1016/j.mattod.2019.06.005">Wang, Y. et al. (2020) 'Materials, technological status, and fundamentals of PEM fuel cells – a review', Materials Today, 32, p. 178.</a> <br>
+[2] Mojarrad, N.R. et al. (2025) 'Advances in membranes and electrocatalysts to optimize proton-exchange membrane fuel cells', Cell Reports Physical Science, 6(8) <br>
+[3] <a href="https://doi.org/10.1016/j.apcatb.2004.06.021">Gasteiger, H.A. et al. (2005) 'Activity benchmarks and requirements for Pt, Pt-alloy, and non-Pt oxygen reduction catalysts for PEMFCs', Applied Catalysis B: Environmental, 56(1–2), pp. 9–35. </a> <br>
+[4] <a href="https://doi.org/10.1021/acs.accounts.0c00488"> Huang, L. et al. (2021) 'Advanced platinum-based oxygen reduction electrocatalysts for fuel cells', Accounts of Chemical Research, 54(2), pp. 311–322.</a> <br>
+[5] <a href="https://doi.org/10.3390/ma16072590">Chen, M.-Y. et al. (2023) 'Highly stable Pt-based oxygen reduction electrocatalysts toward practical fuel cells: progress and perspectives', Materials, 16(7), article 2590.</a> <br>
+[6] <a href="https://doi.org/10.3389/fenrg.2023.1091105">Alabi, A.S. et al. (2023) 'Materials for electrocatalysts in proton exchange membrane fuel cell: a brief review', Frontiers in Energy Research, 11, article 1091105.</a> <br>
+[7] Pan, Y.T. et al. (2022) 'Ordered CoPt oxygen reduction catalyst with high performance and durability', Chem Catalysis, 2(12), pp. 3559–3572. <br>
+[8] <a href="https://doi.org/10.1039/D1EE01675J">Qiao, Z. et al. (2021) 'Atomically dispersed single iron sites for promoting Pt and Pt3Co fuel cell catalysts: performance and durability improvements', Energy & Environmental Science.</p>
+<!-- Placeholder for total word count -->
+<p id="totalWordCount"></p>
+
   </body>
   	  
 </html>
